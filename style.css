@@ -849,3 +849,8 @@ body.nav-open .mobile-panel a:nth-child(5){transition-delay:.26s}
   .chip-1{left:-2px;top:-2px}
   .chip-2{right:-2px}
 }
+
+/* ---- profile photos (SEO: real image of Arjun Tiwari) ---- */
+.avatar-chip{overflow:hidden}
+.avatar-chip img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block}
+.about-photo{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;border-radius:var(--radius);margin-bottom:20px}

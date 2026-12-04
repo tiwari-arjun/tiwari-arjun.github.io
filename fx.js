@@ -49,49 +49,12 @@
     addEventListener('resize', update);
   }
 
-  /* ---------------- Custom cursor ---------------- */
+  /* ---------------- Mouse tracking (hero effects) ---------------- */
   const mouse = { x: innerWidth / 2, y: innerHeight / 2, active: false };
   addEventListener('pointermove', (e) => {
     mouse.x = e.clientX; mouse.y = e.clientY;
-    if (!mouse.active) { mouse.active = true; root.classList.add('fx-cursor-on'); }
+    mouse.active = true;
   }, { passive: true });
-
-  function initCursor() {
-    if (!finePointer || reduced) return;
-    const dot = document.createElement('div');
-    const ring = document.createElement('div');
-    dot.className = 'fx-dot';
-    ring.className = 'fx-ring';
-    ring.innerHTML = '<span class="fx-ring-label"></span>';
-    document.body.append(ring, dot);
-    root.classList.add('has-fx-cursor');
-    const label = ring.firstChild;
-    const d = { x: mouse.x, y: mouse.y }, r = { x: mouse.x, y: mouse.y };
-    addEventListener('pointermove', (e) => { if (!r.seen) { r.seen = 1; d.x = r.x = e.clientX; d.y = r.y = e.clientY; } }, { once: true });
-
-    const hoverSel = 'a, button, .filter-btn, .project-card, .skill-card, input, textarea, label, .tag, .soft-pill';
-    document.addEventListener('pointerover', (e) => {
-      const t = e.target.closest(hoverSel);
-      ring.classList.toggle('is-hover', !!t);
-      ring.classList.toggle('is-text', !!(t && t.matches('input, textarea')));
-      const card = e.target.closest('.project-card');
-      const txt = card && !e.target.closest('a') ? 'view' : '';
-      label.textContent = txt;
-      ring.classList.toggle('has-label', !!txt);
-    });
-    document.addEventListener('pointerdown', () => ring.classList.add('is-down'));
-    document.addEventListener('pointerup', () => ring.classList.remove('is-down'));
-    document.documentElement.addEventListener('mouseleave', () => root.classList.remove('fx-cursor-on'));
-    document.documentElement.addEventListener('mouseenter', () => root.classList.add('fx-cursor-on'));
-
-    (function loop() {
-      d.x = lerp(d.x, mouse.x, 0.55); d.y = lerp(d.y, mouse.y, 0.55);
-      r.x = lerp(r.x, mouse.x, 0.14); r.y = lerp(r.y, mouse.y, 0.14);
-      dot.style.transform = `translate3d(${d.x}px, ${d.y}px, 0)`;
-      ring.style.transform = `translate3d(${r.x}px, ${r.y}px, 0)`;
-      requestAnimationFrame(loop);
-    })();
-  }
 
   /* ---------------- Hero: automation network canvas ---------------- */
   function initNetwork() {
@@ -375,7 +338,6 @@
     initPageTransitions();
     initSmoothScroll();
     initProgress();
-    initCursor();
     initNetwork();
     initParallax();
     initCards();

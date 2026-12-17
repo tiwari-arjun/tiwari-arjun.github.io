@@ -1,31 +1,20 @@
-# Launch checklist: arjuntiwari.info.np
+# arjuntiwari.info.np: how this site is published
 
-The website is finished in this folder. To put it online, do these in order.
+The live site is the built files at the root of this repo (GitHub Pages, "deploy from branch: main").
+This `source/` folder is the React code. Edit text in `src/content.js`, colours at the top of `src/styles.css`.
 
-## 1. Free the domain from the old repo (you)
-Your old repo **driving-center** currently owns `arjuntiwari.info.np`
-(that's why the domain shows the Katarbari page).
-GitHub -> tiwari-arjun/driving-center -> Settings -> Pages -> Custom domain -> **Remove**.
+## Update the site
+    cd source
+    npm install          # first time only
+    npm run dev          # preview at http://localhost:5173
+    npm run publish      # builds and copies the site to the repo root
+    # then commit + push the repo
 
-## 2. Cloudflare DNS (you)
-dash.cloudflare.com -> arjuntiwari.info.np -> DNS -> Records
-- Delete the current `@` and `www` records.
-- Add 4 `A` records, Name `@`, **DNS only (grey cloud)**:
-  185.199.108.153 / 185.199.109.153 / 185.199.110.153 / 185.199.111.153
-- Add `CNAME`, Name `www`, Target `tiwari-arjun.github.io`, **DNS only (grey cloud)**.
-
-## 3. Push (Claude does this when you say "push it")
-This project replaces the old site in the `tiwari-arjun.github.io` repo.
-The workflow in `.github/workflows/deploy.yml` builds and publishes on every push.
-
-## 4. GitHub Pages settings (you, after the push)
-tiwari-arjun.github.io repo -> Settings -> Pages
-- Source: **GitHub Actions**
-- Custom domain: `arjuntiwari.info.np` -> wait for "DNS check successful" -> tick **Enforce HTTPS**.
-
-## 5. Google (you)
-Search Console -> add `https://arjuntiwari.info.np/` -> submit `sitemap.xml` -> URL Inspection -> Request Indexing.
-
-## Editing text later
-All text: `src/content.js`. All colours: top of `src/styles.css`.
-Preview locally: `npm run dev`. Build: `npm run build`.
+## Connect the domain (still to do)
+1. Free the domain: GitHub -> tiwari-arjun/driving-center -> Settings -> Pages -> Custom domain -> Remove.
+2. Cloudflare -> arjuntiwari.info.np -> DNS: delete current `@` and `www` records, then add
+   - 4 `A` records, Name `@`, DNS only (grey cloud): 185.199.108.153, 185.199.109.153, 185.199.110.153, 185.199.111.153
+   - `CNAME` www -> tiwari-arjun.github.io, DNS only (grey cloud)
+3. Rename `source/CNAME.later` to `source/public/CNAME`, run `npm run publish`, commit + push.
+4. GitHub -> this repo -> Settings -> Pages: wait for "DNS check successful", tick Enforce HTTPS.
+5. Google Search Console: add https://arjuntiwari.info.np/, submit sitemap.xml, Request Indexing.

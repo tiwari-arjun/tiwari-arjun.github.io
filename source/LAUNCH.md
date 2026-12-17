@@ -15,6 +15,6 @@ This `source/` folder is the React code. Edit text in `src/content.js`, colours 
 2. Cloudflare -> arjuntiwari.info.np -> DNS: delete current `@` and `www` records, then add
    - 4 `A` records, Name `@`, DNS only (grey cloud): 185.199.108.153, 185.199.109.153, 185.199.110.153, 185.199.111.153
    - `CNAME` www -> tiwari-arjun.github.io, DNS only (grey cloud)
-3. Rename `source/CNAME.later` to `source/public/CNAME`, run `npm run publish`, commit + push.
+3. (Done) The domain file is in `source/public/CNAME`.
 4. GitHub -> this repo -> Settings -> Pages: wait for "DNS check successful", tick Enforce HTTPS.
 5. Google Search Console: add https://arjuntiwari.info.np/, submit sitemap.xml, Request Indexing.

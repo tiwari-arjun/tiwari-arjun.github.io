@@ -2,6 +2,14 @@ import { useEffect, useRef, useState } from 'react';
 import {
   profile, stats, skills, pillars, process, experience, agency, startups, achievements, goals,
 } from './content.js';
+import { servicePages } from './services.js';
+
+const PILLAR_PAGE = {
+  data: 'data-analyst-pokhara',
+  auto: 'automation-pokhara',
+  sales: 'digital-marketing-pokhara',
+  agency: 'website-developer-pokhara',
+};
 
 const NAV = [
   ['services', 'Services'],
@@ -112,7 +120,7 @@ export function LogoMark({ size = 36 }) {
   );
 }
 
-function Arrow() {
+export function Arrow() {
   return (
     <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
       <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
@@ -246,7 +254,7 @@ function HeroGraphic() {
 
 /* ── Sections ──────────────────────────────────────────── */
 
-function Nav() {
+export function Nav({ base = '' }) {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   useEffect(() => {
@@ -258,7 +266,7 @@ function Nav() {
   return (
     <header className={`nav ${scrolled ? 'nav--scrolled' : ''} ${open ? 'nav--open' : ''}`}>
       <div className="container nav__inner">
-        <a href="#top" className="brand" onClick={() => setOpen(false)} aria-label="Arjun Tiwari, home">
+        <a href={base ? '/' : '#top'} className="brand" onClick={() => setOpen(false)} aria-label="Arjun Tiwari, home">
           <LogoMark size={36} />
           <span className="brand__text">
             <span className="brand__name">{profile.name}</span>
@@ -267,11 +275,11 @@ function Nav() {
         </a>
         <nav className="nav__links" aria-label="Main">
           {NAV.map(([id, label]) => (
-            <a key={id} href={`#${id}`} onClick={() => setOpen(false)}>
+            <a key={id} href={`${base}#${id}`} onClick={() => setOpen(false)}>
               {label}
             </a>
           ))}
-          <a href="#contact" className="btn btn--dark btn--sm" onClick={() => setOpen(false)}>
+          <a href={`${base}#contact`} className="btn btn--dark btn--sm" onClick={() => setOpen(false)}>
             Contact
           </a>
         </nav>
@@ -395,6 +403,9 @@ function Services() {
               <div className="pillar__icon">{ICONS[p.key]}</div>
               <h3>{p.title}</h3>
               <p>{p.text}</p>
+              <a className="pillar__more" href={`/${PILLAR_PAGE[p.key]}/`}>
+                Learn more <Arrow />
+              </a>
             </article>
           ))}
         </div>
@@ -625,17 +636,25 @@ function Contact() {
   );
 }
 
-function Footer() {
+export function Footer({ base = '' }) {
   return (
     <footer className="footer">
+      <nav className="container footer__services" aria-label="Services">
+        <span>Services in Pokhara:</span>
+        {servicePages.map((p) => (
+          <a key={p.slug} href={`/${p.slug}/`}>
+            {p.menu}
+          </a>
+        ))}
+      </nav>
       <div className="container footer__inner">
-        <a href="#top" className="brand brand--small">
+        <a href={base ? '/' : '#top'} className="brand brand--small">
           <LogoMark size={26} /> {profile.name}
         </a>
         <p>
           © 2026 {profile.name} · {profile.location}
         </p>
-        <a href="#top">Back to top ↑</a>
+        <a href={base ? '/#contact' : '#top'}>{base ? 'Contact ↗' : 'Back to top ↑'}</a>
       </div>
     </footer>
   );

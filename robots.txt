@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /source/
 
-Sitemap: https://tiwari-arjun.github.io/sitemap.xml
+Sitemap: https://arjuntiwari.info.np/sitemap.xml

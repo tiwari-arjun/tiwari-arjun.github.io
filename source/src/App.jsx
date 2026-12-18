@@ -3,6 +3,7 @@ import {
   profile, stats, skills, pillars, process, experience, agency, startups, achievements, goals,
 } from './content.js';
 import { servicePages } from './services.js';
+import { WebsiteStack, ReelRail } from './AgencyWork.jsx';
 
 const PILLAR_PAGE = {
   data: 'data-analyst-pokhara',
@@ -465,6 +466,16 @@ function Agency() {
           title={agency.name}
           text={agency.tagline}
         />
+        <h3 className="agency__sub reveal">Websites</h3>
+        <WebsiteStack sites={agency.sites} />
+      </div>
+      <ReelRail videos={agency.videos}>
+        <div className="container">
+          <h3 className="agency__sub reveal">Videos &amp; reels</h3>
+        </div>
+      </ReelRail>
+      <div className="container">
+        <h3 className="agency__sub reveal">What we can do for you</h3>
         <div className="services">
           {agency.services.map((s, i) => (
             <div key={s.title} className="card reveal" style={{ '--d': `${i * 70}ms` }}>
@@ -473,18 +484,6 @@ function Agency() {
               <p>{s.text}</p>
             </div>
           ))}
-        </div>
-        <div className="clients reveal">
-          <p className="eyebrow eyebrow--plain">Selected work</p>
-          <ul>
-            {agency.work.map((w) => (
-              <li key={w.client}>
-                <strong>{w.client}</strong>
-                <span>{w.what}</span>
-                <span className="muted">{w.place}</span>
-              </li>
-            ))}
-          </ul>
         </div>
       </div>
     </section>

@@ -74,11 +74,20 @@ export const agency = {
     { title: 'Social & Ads', text: 'Content plans, paid campaigns and reporting that shows what each rupee returned.' },
     { title: 'Automation', text: 'AI and n8n workflows that answer enquiries, update sheets and send reports.' },
   ],
-  work: [
-    { client: 'Katarbari Driving Center', what: 'Website & local SEO', place: 'Waling, Nepal' },
-    { client: 'Carwise Collision', what: 'Business website', place: 'Arlington, Texas, USA' },
-    { client: 'Wholesale apparel distributor', what: 'Ordering & invoicing system', place: 'Nepal' },
-    { client: 'LUMÉ Botanical Skincare', what: 'Brand website', place: 'Skincare brand' },
+  // Websites shown in the scrolling stack. Images live in public/work/.
+  sites: [
+    { client: 'Katarbari Driving Center', what: 'Website & local SEO', place: 'Waling, Nepal', text: 'A Nepali and English site where learners can call or message in one tap.', url: 'https://katarbaridrivingcenter.vercel.app/', image: '/work/site-katarbari.jpg' },
+    { client: 'Carwise Collision', what: 'Business website', place: 'Texas, USA', text: 'A bold site for a collision repair shop, built around free estimates.', url: 'https://arjuntiwari.info.np/autoparts-website/', image: '/work/site-carwise.jpg' },
+    { client: 'Wholesale apparel system', what: 'Ordering & invoicing', place: 'Nepal', text: 'One dashboard for customers, stock, bills and daily sales.', url: 'https://customwebsite-pearl.vercel.app/', image: '/work/site-wholesale.jpg' },
+    { client: 'LUMÉ Botanical Skincare', what: 'Brand website', place: 'Skincare brand', text: 'A calm, minimal site for a natural skincare range.', url: 'https://arjuntiwari.info.np/Lume_Natural_Product/', image: '/work/site-lume.jpg' },
+  ],
+  // Reels: .mp4 and poster .jpg live in public/work/. Add silent: true if a video has no audio.
+  videos: [
+    { title: 'Box Cricket launch', text: 'Launch reel · Pokhara', src: '/work/box-cricket.mp4', poster: '/work/box-cricket.jpg' },
+    { title: '3 job-search mistakes', text: 'Animated explainer · SpaceOne', src: '/work/job-mistakes.mp4', poster: '/work/job-mistakes.jpg' },
+    { title: 'Recharge your energy', text: 'Short social reel · Cricket', src: '/work/recharge.mp4', poster: '/work/recharge.jpg', silent: true },
+    { title: 'Right talent, right role', text: 'Recruitment video · SpaceOne', src: '/work/recruitment.mp4', poster: '/work/recruitment.jpg' },
+    { title: 'SpaceOne brand film', text: 'Motion graphics · SpaceOne', src: '/work/brand-film.mp4', poster: '/work/brand-film.jpg' },
   ],
 };
 

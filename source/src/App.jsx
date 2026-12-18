@@ -3,6 +3,7 @@ import {
   profile, stats, skills, pillars, process, experience, agency, startups, achievements, goals,
 } from './content.js';
 import { servicePages } from './services.js';
+import { projects } from './pages.js';
 import { WebsiteStack, ReelRail } from './AgencyWork.jsx';
 
 const PILLAR_PAGE = {
@@ -468,6 +469,7 @@ function Agency() {
         />
         <h3 className="agency__sub reveal">Websites</h3>
         <WebsiteStack sites={agency.sites} />
+        <a className="agency__all" href="/projects/">All projects <Arrow /></a>
       </div>
       <ReelRail videos={agency.videos}>
         <div className="container">
@@ -475,6 +477,7 @@ function Agency() {
         </div>
       </ReelRail>
       <div className="container">
+        <p className="agency__videos reveal"><a className="agency__all" href="/videos/">All videos <Arrow /></a></p>
         <h3 className="agency__sub reveal">What we can do for you</h3>
         <div className="services">
           {agency.services.map((s, i) => (
@@ -645,6 +648,15 @@ export function Footer({ base = '' }) {
             {p.menu}
           </a>
         ))}
+      </nav>
+      <nav className="container footer__services" aria-label="Projects and more">
+        <span>More:</span>
+        <a href="/about/">About</a>
+        <a href="/projects/">Projects</a>
+        {projects.map((p) => (
+          <a key={p.slug} href={`/projects/${p.slug}/`}>{p.name}</a>
+        ))}
+        <a href="/videos/">Videos</a>
       </nav>
       <div className="container footer__inner">
         <a href={base ? '/' : '#top'} className="brand brand--small">

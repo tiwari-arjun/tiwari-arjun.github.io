@@ -2010,3 +2010,118 @@ button.reel__frame {
     position: static;
   }
 }
+
+/* ── Project, video and about pages ──────────────── */
+.svc-hero--short {
+  padding-bottom: 56px;
+}
+.agency__all {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 500;
+  color: var(--accent);
+}
+.agency__videos {
+  margin: -48px 0 72px;
+}
+.more-shot {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+}
+.more-facts {
+  margin: 20px 0 64px;
+  color: var(--muted);
+}
+.more-facts--end {
+  margin: 48px 0 0;
+}
+.more-facts a {
+  color: var(--accent);
+}
+.more-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 32px 56px;
+}
+.more-card {
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+}
+.more-card h3 {
+  font-size: 20px;
+  line-height: 1.3;
+}
+.more-card p,
+.more-project p,
+.more-videos p {
+  margin-top: 8px;
+  color: var(--ink-2);
+}
+.svc-more h2 {
+  margin-bottom: 24px;
+  font-size: 30px;
+}
+.more-list {
+  display: grid;
+  gap: 56px;
+}
+.more-project {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 40px;
+  align-items: center;
+}
+.more-project img {
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+}
+.more-project > div:only-child {
+  grid-column: 1 / -1;
+  padding: 32px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface);
+}
+.more-project:hover h2 {
+  color: var(--accent);
+}
+.more-project h2,
+.more-videos h2 {
+  font-size: 26px;
+}
+.more-videos {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 56px 32px;
+}
+.more-videos video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 9 / 16;
+  margin-bottom: 18px;
+  border-radius: 18px;
+  background: var(--dark);
+}
+@media (max-width: 860px) {
+  .more-grid,
+  .more-project {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .more-videos {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 36px 16px;
+  }
+}
+@media (max-width: 560px) {
+  .more-videos {
+    grid-template-columns: 1fr;
+  }
+}

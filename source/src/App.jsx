@@ -1,10 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
 import {
-  profile, stats, skills, pillars, process, experience, agency, startups, achievements, goals,
+  profile, stats, skills, showreel, pillars, process, experience, agency, startups, achievements, goals,
 } from './content.js';
 import { servicePages } from './services.js';
 import { projects } from './pages.js';
 import { WebsiteStack, ReelRail } from './AgencyWork.jsx';
+import ShowReel from './ShowReel.jsx';
 
 const PILLAR_PAGE = {
   data: 'data-analyst-pokhara',
@@ -679,6 +680,7 @@ export default function App() {
       <main>
         <Hero />
         <Skills />
+        <ShowReel reel={showreel} />
         <Services />
         <Work />
         <Agency />

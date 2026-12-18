@@ -30,6 +30,21 @@ export const stats = [
   { value: 1, suffix: '', label: 'Agency founded' },
 ];
 
+// Preview film under the skills row. Files live in public/work/. Chapter times are in seconds.
+export const showreel = {
+  title: 'What I do, in under a minute.',
+  label: 'Preview film: Arjun Tiwari automates work, answers customers, analyses data, builds websites and designs social media content',
+  src: '/work/preview.mp4',
+  poster: '/work/preview.jpg',
+  chapters: [
+    { title: 'Automation', at: 4.6, end: 9.9 },
+    { title: 'Customers', at: 9.9, end: 15.2 },
+    { title: 'Data', at: 15.2, end: 19.4 },
+    { title: 'Websites', at: 19.4, end: 25.2 },
+    { title: 'Social', at: 25.2, end: 31.3 },
+  ],
+};
+
 // Skills marquee: two rows that scroll in opposite directions. Add or remove freely.
 export const skills = {
   row1: ['SQL', 'Python', 'JavaScript', 'C', 'C++', 'Data Analysis', 'Data Visualization', 'Dashboards', 'React'],

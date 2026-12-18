@@ -2125,3 +2125,47 @@ button.reel__frame {
     grid-template-columns: 1fr;
   }
 }
+
+/* ── Preview film (under the skills row) ── */
+.show { padding: clamp(64px, 9vw, 120px) 0 clamp(24px, 4vw, 48px); overflow: clip; }
+.show__title { margin: 0 0 clamp(24px, 4vw, 44px); text-align: center; font-size: clamp(32px, 4.6vw, 56px); line-height: 1.08; letter-spacing: -0.035em; text-wrap: balance; }
+.show__frame {
+  --grow: 1;
+  position: relative;
+  aspect-ratio: 16 / 9;
+  border-radius: clamp(14px, 2vw, 28px);
+  overflow: hidden;
+  background: var(--tint);
+  border: 1px solid var(--line);
+  box-shadow: 0 50px 100px -50px rgba(15, 23, 42, 0.45);
+  transform: perspective(1400px) rotateX(calc((1 - var(--grow)) * 16deg)) scale(calc(0.84 + var(--grow) * 0.16));
+  transform-origin: 50% 100%;
+}
+.show__frame video { display: block; width: 100%; height: 100%; object-fit: cover; cursor: pointer; }
+.show__controls { position: absolute; right: 12px; bottom: 12px; display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
+.show__controls button {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-width: 44px; min-height: 44px; padding: 0 13px;
+  border: 0; border-radius: 999px; cursor: pointer;
+  background: rgba(11, 23, 54, 0.82); color: #fff; font: 500 14px/1 var(--sans);
+  transition: background 0.2s;
+}
+.show__controls button:hover { background: var(--accent); }
+.show__chapters { list-style: none; margin: 22px 0 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.show__chapters button {
+  min-height: 44px; padding: 0 20px; border-radius: 999px; cursor: pointer;
+  border: 1px solid var(--line); background: var(--surface); color: var(--ink-2); font: 500 15px/1 var(--sans);
+  transition: background 0.25s, color 0.25s, border-color 0.25s;
+}
+.show__chapters button:hover { border-color: var(--accent); color: var(--accent); }
+.show__chapters .is-on, .show__chapters .is-on:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
+.show button:focus-visible { outline: 3px solid var(--highlight); outline-offset: 2px; }
+@media (max-width: 640px) {
+  /* Small screens: controls sit under the picture so they never cover it. */
+  .show__frame { aspect-ratio: auto; overflow: visible; background: none; border: 0; box-shadow: none; }
+  .show__frame video { aspect-ratio: 16 / 9; height: auto; border-radius: 14px; border: 1px solid var(--line); }
+  .show__controls { position: static; flex-direction: row; justify-content: center; margin-top: 12px; }
+  .show__chapters { gap: 8px; }
+  .show__chapters button { padding: 0 14px; font-size: 14px; }
+}
+@media (prefers-reduced-motion: reduce) { .show__frame { transform: none; } }
